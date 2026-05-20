@@ -1,0 +1,75 @@
+@use '@/styles/breakpoints' as bp;
+
+.footer {
+  position: relative;
+  background: var(--black);
+  padding: 60px 80px 0;
+  border-top: 1px solid var(--dim-2);
+  overflow: hidden;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 40px;
+  padding-bottom: 40px;
+}
+
+.block {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+}
+
+.blockRight {
+  text-align: right;
+}
+
+.label {
+  color: var(--paper);
+  margin-bottom: 6px;
+}
+
+.text {
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.mark {
+  color: var(--red);
+  font-size: 14px;
+  letter-spacing: 0.4em;
+}
+
+.bigmark {
+  font-family: var(--display);
+  font-size: clamp(80px, 18vw, 280px);
+  letter-spacing: -0.02em;
+  color: var(--red);
+  line-height: 0.8;
+  text-align: center;
+  padding-bottom: 0;
+  margin-bottom: -10px;
+  user-select: none;
+}
+
+@include bp.media-down(bp.$bp-desktop) {
+  .footer {
+    padding: 48px 48px 0;
+  }
+}
+
+@include bp.media-down(bp.$bp-tablet) {
+  .footer {
+    padding: 40px 24px 0;
+  }
+  .row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding-bottom: 28px;
+  }
+  .blockRight {
+    text-align: left;
+  }
+}

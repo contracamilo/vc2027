@@ -1,0 +1,31 @@
+@use '@/styles/breakpoints' as bp;
+
+.section {
+  position: relative;
+  padding: 140px 80px 120px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+  background: var(--dim-2);
+  border: 1px solid var(--dim-2);
+}
+
+@include bp.media-down(bp.$bp-desktop) {
+  .section {
+    padding: 100px 48px 80px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include bp.media-down(bp.$bp-tablet) {
+  .section {
+    padding: 72px 24px 60px;
+  }
+}

@@ -1,0 +1,104 @@
+@use '@/styles/breakpoints' as bp;
+
+.head {
+  display: grid;
+  grid-template-columns: 160px 1fr auto;
+  gap: 40px;
+  align-items: flex-end;
+  padding-bottom: 32px;
+  margin-bottom: 80px;
+  border-bottom: 1px solid var(--dim-2);
+  position: relative;
+}
+
+.num {
+  font-family: var(--display);
+  font-size: 110px;
+  line-height: 0.8;
+  color: var(--paper);
+  letter-spacing: -0.02em;
+
+  &::before {
+    content: '·';
+    color: var(--red);
+    margin-right: 8px;
+  }
+}
+
+.titles {
+  padding-bottom: 8px;
+}
+
+.ru {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.en {
+  font-family: var(--display);
+  font-size: 64px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.sub {
+  font-family: var(--cond);
+  font-size: 16px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 14px;
+  font-weight: 400;
+}
+
+.bar {
+  width: 100px;
+  height: 5px;
+  background: var(--red);
+  align-self: end;
+  margin-bottom: 14px;
+}
+
+@include bp.media-down(bp.$bp-desktop) {
+  .head {
+    grid-template-columns: 100px 1fr auto;
+    gap: 24px;
+  }
+  .num {
+    font-size: 80px;
+  }
+  .en {
+    font-size: 48px;
+  }
+}
+
+@include bp.media-down(bp.$bp-tablet) {
+  .head {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding-bottom: 22px;
+    margin-bottom: 56px;
+  }
+  .num {
+    font-size: 56px;
+  }
+  .en {
+    font-size: 32px;
+  }
+  .sub {
+    font-size: 13px;
+    margin-top: 8px;
+  }
+  .bar {
+    width: 60px;
+    height: 4px;
+    margin-bottom: 0;
+  }
+}

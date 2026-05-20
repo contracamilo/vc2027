@@ -1,0 +1,133 @@
+@use '@/styles/breakpoints' as bp;
+
+.card {
+  position: relative;
+  background: var(--black);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 36px;
+  align-items: start;
+  transition: background 200ms;
+  overflow: hidden;
+
+  &:hover {
+    background: var(--black-2);
+  }
+
+  &:hover .corner {
+    transform: scale(2);
+  }
+}
+
+.meta {
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+  letter-spacing: 0.3em;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--dim-2);
+}
+
+.n {
+  color: var(--red);
+}
+
+.name {
+  font-family: var(--display);
+  font-size: 38px;
+  margin: 0;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.sub {
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-top: 10px;
+}
+
+.desc {
+  font-family: var(--cond);
+  font-weight: 400;
+  font-size: 16px;
+  color: var(--paper);
+  line-height: 1.55;
+  margin: 18px 0 22px;
+  max-width: 56ch;
+  letter-spacing: 0.02em;
+  text-wrap: pretty;
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  flex-wrap: wrap;
+}
+
+.stack {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+
+  span {
+    padding: 4px 10px;
+    border: 1px solid var(--dim-2);
+    color: var(--paper);
+  }
+}
+
+.role {
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+.corner {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 16px;
+  height: 16px;
+  transform-origin: top right;
+  transition: transform 300ms ease;
+}
+
+.cornerRed {
+  background: var(--red);
+}
+
+.cornerWhite {
+  background: var(--paper);
+}
+
+@include bp.media-down(bp.$bp-tablet) {
+  .card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  .name {
+    font-size: 30px;
+  }
+  .desc {
+    font-size: 15px;
+    margin: 14px 0 18px;
+  }
+}

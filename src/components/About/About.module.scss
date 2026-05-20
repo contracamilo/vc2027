@@ -1,0 +1,255 @@
+@use '@/styles/breakpoints' as bp;
+
+.section {
+  position: relative;
+  background: var(--black-2);
+  padding: 140px max(80px, calc((100% - 1600px) / 2 + 80px)) 120px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 80px;
+  align-items: start;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.portraitCol {
+  position: sticky;
+  top: 120px;
+}
+
+.portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--black);
+  border: 1px solid var(--dim-2);
+}
+
+.portraitRings {
+  position: absolute;
+  inset: 24px;
+}
+
+.portraitCircle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.portraitDisc {
+  position: absolute;
+  width: 56%;
+  height: 56%;
+  left: 22%;
+  top: 22%;
+  border-radius: 50%;
+  background: var(--red);
+  overflow: hidden;
+}
+
+.portraitDiscMask {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.18), transparent 50%),
+    repeating-linear-gradient(45deg, transparent 0 6px, rgba(10, 10, 10, 0.18) 6px 8px);
+}
+
+.portraitTag {
+  position: absolute;
+  bottom: 18px;
+  left: 18px;
+  display: flex;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--paper);
+  letter-spacing: 0.3em;
+  background: var(--black);
+  padding: 6px 10px;
+  border: 1px solid var(--red);
+}
+
+.id {
+  margin-top: 24px;
+  border: 1px solid var(--dim-2);
+}
+
+.idRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  border-bottom: 1px solid var(--dim-2);
+  text-transform: uppercase;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  span:first-child {
+    color: var(--dim);
+  }
+}
+
+.textCol {
+  min-width: 0;
+}
+
+.lede {
+  font-family: var(--display);
+  font-size: 44px;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--paper);
+  margin: 0 0 36px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.ledeRed {
+  color: var(--red);
+}
+
+.body {
+  font-family: var(--cond);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--paper);
+  letter-spacing: 0.015em;
+  margin: 0 0 22px;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.timeline {
+  margin-top: 56px;
+  padding-top: 28px;
+  border-top: 1px solid var(--dim-2);
+}
+
+.timelineLabel {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--red);
+  letter-spacing: 0.4em;
+  margin-bottom: 22px;
+}
+
+.timelineRow {
+  display: grid;
+  grid-template-columns: 80px 20px 1fr;
+  gap: 18px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--dim-2);
+  align-items: center;
+  font-family: var(--cond);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.timelineYear {
+  font-family: var(--display);
+  color: var(--paper);
+}
+
+.timelineDot {
+  color: var(--red);
+}
+
+.timelineText {
+  color: var(--paper);
+  font-weight: 400;
+}
+
+.stats {
+  margin-top: 56px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--dim-2);
+  border: 1px solid var(--dim-2);
+}
+
+.stat {
+  background: var(--black);
+  padding: 24px 22px;
+}
+
+.statRed {
+  background: var(--red);
+  color: var(--black);
+
+  .statValue {
+    color: var(--black);
+  }
+  .statLabel {
+    color: var(--black);
+    opacity: 0.65;
+  }
+}
+
+.statValue {
+  font-family: var(--display);
+  font-size: 52px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  color: var(--paper);
+}
+
+.statLabel {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  margin-top: 10px;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+
+@include bp.media-down(bp.$bp-desktop) {
+  .section {
+    padding: 100px 48px 80px;
+  }
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+  .portraitCol {
+    position: static;
+    max-width: 360px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@include bp.media-down(bp.$bp-tablet) {
+  .section {
+    padding: 72px 24px 60px;
+  }
+  .lede {
+    font-size: 30px;
+  }
+  .body {
+    font-size: 17px;
+  }
+  .timelineRow {
+    grid-template-columns: 60px 14px 1fr;
+    font-size: 15px;
+    gap: 10px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .statValue {
+    font-size: 36px;
+  }
+}

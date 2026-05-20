@@ -1,0 +1,23 @@
+@use '@/styles/breakpoints' as bp;
+
+.visual {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  flex-shrink: 0;
+  background: var(--black);
+  overflow: hidden;
+  border: 1px solid var(--dim-2);
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+}
+
+@include bp.media-down(bp.$bp-tablet) {
+  .visual {
+    width: 140px;
+    height: 140px;
+  }
+}
